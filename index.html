@@ -2,8 +2,10 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CV - Carlitos</title>
+
+    <title>CV - Carlos Hernández</title>
 
     <style>
       * {
@@ -14,172 +16,267 @@
 
       body {
         font-family: Arial, Helvetica, sans-serif;
-        background: #ececec;
-        padding: 40px;
+        background: #5f6368;
+        padding: 20px;
         color: #2b2b2b;
       }
 
       .cv {
-        max-width: 1000px;
-        margin: auto;
-        background: white;
-        padding: 50px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
-      }
+        width: 210mm;
+        height: 297mm;
 
-      /* HEADER */
+        margin: auto;
+
+        background: white;
+
+        padding: 18mm;
+
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+
+        overflow: hidden;
+      }
 
       .header {
         border-bottom: 3px solid #2448a8;
-        padding-bottom: 25px;
-        margin-bottom: 40px;
+
+        padding-bottom: 16px;
+
+        margin-bottom: 24px;
       }
 
       .header h1 {
         color: #1e3f99;
-        font-size: 48px;
-        margin-bottom: 10px;
-        letter-spacing: 2px;
+
+        font-size: 36px;
+
+        margin-bottom: 8px;
+
+        letter-spacing: 1px;
       }
 
       .header h2 {
         color: #5d6f9c;
-        font-size: 24px;
-        margin-bottom: 20px;
+
+        font-size: 18px;
+
         font-weight: normal;
+
+        margin-bottom: 16px;
       }
 
       .contacto {
         display: flex;
+
         flex-wrap: wrap;
-        gap: 20px;
-        font-size: 14px;
+
+        gap: 16px;
+
+        font-size: 13px;
+
         color: #555;
       }
 
-      /* MAIN */
+      .contacto span {
+        white-space: nowrap;
+      }
 
       .contenido {
         display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 50px;
+
+        grid-template-columns: 1.5fr 1fr;
+
+        gap: 30px;
+
+        align-items: start;
+      }
+
+      .contenido > div {
+        min-width: 0;
       }
 
       section {
-        margin-bottom: 40px;
+        margin-bottom: 24px;
       }
 
       section h3 {
         color: #1e3f99;
-        font-size: 28px;
-        margin-bottom: 20px;
+
+        font-size: 19px;
+
+        margin-bottom: 14px;
+
         text-transform: uppercase;
       }
 
       p {
-        line-height: 1.8;
+        line-height: 1.65;
+
+        color: #555;
+
+        font-size: 14px;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 8px;
+
+        line-height: 1.55;
+
+        font-size: 14px;
+
         color: #555;
       }
 
-      /* EXPERIENCIA */
-
       .trabajo {
-        margin-bottom: 35px;
+        margin-bottom: 22px;
       }
 
       .trabajo-header {
         display: flex;
+
         justify-content: space-between;
-        align-items: center;
-        margin-bottom: 10px;
-        flex-wrap: wrap;
+
+        align-items: flex-start;
+
         gap: 10px;
+
+        margin-bottom: 5px;
       }
 
       .trabajo h4 {
-        font-size: 22px;
+        font-size: 16px;
+
         color: #333;
       }
 
       .fecha {
         color: #2448a8;
+
         font-weight: bold;
+
+        font-size: 13px;
+
+        white-space: nowrap;
       }
 
       .empresa {
         color: #666;
-        margin-bottom: 10px;
-      }
 
-      ul {
-        padding-left: 20px;
-        color: #555;
-      }
-
-      li {
         margin-bottom: 8px;
-        line-height: 1.6;
-      }
 
-      /* HABILIDADES */
+        font-size: 14px;
+      }
 
       .skills {
         display: flex;
+
         flex-wrap: wrap;
-        gap: 10px;
+
+        gap: 8px;
       }
 
       .skill {
         border: 2px solid #2448a8;
-        padding: 8px 14px;
-        border-radius: 8px;
-        font-size: 14px;
+
+        padding: 6px 12px;
+
+        border-radius: 6px;
+
+        font-size: 12px;
+
         color: #2448a8;
+
         font-weight: bold;
+
+        white-space: nowrap;
       }
 
       .categoria {
-        margin-bottom: 25px;
+        margin-bottom: 20px;
       }
 
       .categoria h4 {
-        margin-bottom: 15px;
+        margin-bottom: 10px;
+
         color: #333;
+
+        font-size: 15px;
       }
 
-      /* EDUCACION */
-
       .box {
-        margin-bottom: 30px;
+        margin-bottom: 20px;
       }
 
       .box h4 {
         color: #333;
-        margin-bottom: 5px;
-        font-size: 20px;
+
+        margin-bottom: 4px;
+
+        font-size: 16px;
       }
 
       .box span {
         color: #666;
+
         display: block;
-        margin-bottom: 5px;
+
+        font-size: 14px;
+
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+
+        text-decoration: none;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+        }
+
+        .cv {
+          width: 210mm;
+          height: 297mm;
+
+          margin: 0;
+
+          box-shadow: none;
+        }
       }
 
       @media (max-width: 768px) {
+        .cv {
+          width: 100%;
+          min-height: auto;
+          padding: 25px;
+        }
+
         .contenido {
           grid-template-columns: 1fr;
         }
 
         .header h1 {
-          font-size: 36px;
+          font-size: 28px;
         }
 
         .header h2 {
-          font-size: 20px;
+          font-size: 16px;
         }
       }
     </style>
   </head>
+
   <body>
     <div class="cv">
       <!-- HEADER -->
@@ -187,13 +284,21 @@
       <div class="header">
         <h1>Carlos Hernández</h1>
 
-        <h2>Frontend Web Designer & JavaScript Developer</h2>
+        <h2>Junior Full Stack Developer</h2>
 
         <div class="contacto">
-          <span>📧 carlosehernandezb0@gmail.com</span>
-          <span>📱 +34 642970</span>
-          <span>📍 Aluche, España</span>
-          <span>🌐 github.com/Carlosbh04</span>
+          <span>📧 carlosehernandezb04@gmail.com</span>
+
+          <span>📱 642970617</span>
+
+          <span>📍 Madrid, España</span>
+
+          <span>
+            🌐
+            <a href="https://github.com/Carlosbh04" target="_blank">
+              github.com/Carlosbh04
+            </a>
+          </span>
         </div>
       </div>
 
@@ -207,90 +312,75 @@
             <h3>Perfil Profesional</h3>
 
             <p>
-              Diseñador y desarrollador frontend enfocado en la creación de
-              interfaces modernas, responsivas y funcionales. Con conocimientos
-              en HTML, CSS, JavaScript y desarrollo de interfaces web orientadas
-              a la experiencia de usuario. Interesado en la arquitectura
-              frontend, la optimización visual y las buenas prácticas de
-              desarrollo web moderno. Enfocado en buenas prácticas de
-              desarrollo, optimización visual y construcción de aplicaciones web
-              funcionales y escalables.
+              Desarrollador web enfocado en la creación de interfaces
+              responsivas y aplicaciones dinámicas utilizando HTML, CSS,
+              JavaScript, Node.js, Express.js y MySQL. Desarrollo de lógica
+              frontend, manipulación del DOM, validación de formularios y
+              gestión de bases de datos relacionales.
             </p>
           </section>
 
           <section>
-            <h3>Experiencia Técnica</h3>
+            <h3>Formación Técnica</h3>
 
             <div class="trabajo">
               <div class="trabajo-header">
-                <h4>Desarrollo Web Frontend y Backend</h4>
+                <h4>Desarrollo Web Full Stack</h4>
+
                 <span class="fecha">2025 - Actualidad</span>
               </div>
 
-              <div class="empresa">
-                Experiencia Técnica · Frontend y Backend
-              </div>
+              <div class="empresa">Frontend y Backend</div>
 
               <ul>
                 <li>
-                  Desarrollo de interfaces modernas y responsivas con HTML5,
-                  CSS3 y JavaScript.
+                  Desarrollo de interfaces responsivas utilizando HTML5, CSS3 y
+                  JavaScript.
                 </li>
+
                 <li>
-                  Desarrollo de aplicaciones web dinámicas utilizando Node.js,
+                  Desarrollo de aplicaciones web dinámicas con Node.js,
                   Express.js, EJS y MySQL.
                 </li>
+
                 <li>
-                  Implementación de sistemas CRUD, formularios dinámicos y
-                  manipulación del DOM.
+                  Manipulación del DOM, validación de formularios y
+                  actualización dinámica de contenido.
                 </li>
+
                 <li>
-                  Diseño y optimización de consultas SQL y relaciones entre
-                  tablas.
+                  Diseño de bases de datos relacionales y consultas SQL con
+                  MySQL.
                 </li>
+
                 <li>
-                  Desarrollo de aplicaciones utilizando Java y Programación
-                  Orientada a Objetos.
+                  Control de versiones y gestión de repositorios con Git y
+                  GitHub.
                 </li>
-                <li>Gestión de versiones y repositorios con Git y GitHub.</li>
               </ul>
             </div>
 
             <div class="trabajo">
               <div class="trabajo-header">
-                <h4>Sistema de Gestión de Empleados en Java</h4>
-                <span class="fecha">2025 - Presente</span>
-              </div>
+                <h4>Programación POO con Java</h4>
 
-              <div class="empresa">
-                Proyecto Backend · Programación Orientada a Objetos
+                <span class="fecha">2025 - Actualidad</span>
               </div>
 
               <ul>
                 <li>
-                  Desarrollo de una aplicación orientada a objetos utilizando
-                  Java para la gestión de empleados y datos relacionados.
+                  Desarrollo de aplicaciones utilizando Programación Orientada a
+                  Objetos en Java.
                 </li>
 
                 <li>
-                  Implementación de clases, objetos, constructores,
-                  encapsulamiento y herencia para estructurar la aplicación.
+                  Organización de lógica y responsabilidades entre clases y
+                  objetos.
                 </li>
 
-                <li>
-                  Organización de la lógica del sistema mediante métodos y
-                  separación de responsabilidades entre clases.
-                </li>
+                <li>Uso de herencia, encapsulamiento y constructores.</li>
 
-                <li>
-                  Manipulación de arrays y estructuras de datos para
-                  almacenamiento y procesamiento de información.
-                </li>
-
-                <li>
-                  Aplicación de principios de Programación Orientada a Objetos
-                  para estructurar y organizar el código de la aplicación.
-                </li>
+                <li>Manipulación de arrays y estructuras de datos básicas.</li>
               </ul>
             </div>
           </section>
@@ -307,11 +397,13 @@
 
               <div class="skills">
                 <div class="skill">HTML5</div>
+
                 <div class="skill">CSS3</div>
+
                 <div class="skill">JavaScript</div>
-                <div class="skill">Responsive Design</div>
-                <div class="skill">Flexbox</div>
-                <div class="skill">CSS Grid</div>
+
+                <div class="skill">Responsive UI</div>
+
                 <div class="skill">EJS</div>
               </div>
             </div>
@@ -321,11 +413,14 @@
 
               <div class="skills">
                 <div class="skill">Node.js</div>
+
                 <div class="skill">Express.js</div>
+
                 <div class="skill">MySQL</div>
+
                 <div class="skill">SQL</div>
+
                 <div class="skill">Java</div>
-                <div class="skill">Programación Orientada a Objetos POO con Java</div>
               </div>
             </div>
 
@@ -334,8 +429,11 @@
 
               <div class="skills">
                 <div class="skill">Git</div>
+
                 <div class="skill">GitHub</div>
+
                 <div class="skill">VS Code</div>
+
                 <div class="skill">Chrome DevTools</div>
               </div>
             </div>
@@ -345,34 +443,46 @@
             <h3>Educación</h3>
 
             <div class="box">
-              <h4>Desarrollo Web Full Stack</h4>
-              <span>Formación Técnica Personal</span>
-              <span>2025 - Actualidad</span>
+              <h4>Formación en Desarrollo Web Frontend y Backend</h4>
+
+              <span>
+                <span>
+                  Creación de interfaces responsivas y aplicaciones web
+                  interactivas.
+                </span>
+              </span>
             </div>
 
             <div class="box">
-              <h4>JavaScript y Lógica</h4>
-              <span>JavaScript y Desarrollo Frontend</span>
-              <span>Manipulación del DOM, Async/Await y desarrollo de funcionalidades dinámicas.</span>
+              <h4>Programación Orientada a Objetos con Java</h4>
+
+              <span> Herencia, encapsulamiento y estructuras de datos. </span>
             </div>
           </section>
 
           <section>
-            <h3>Cursos</h3>
+            <h3>Proyectos</h3>
 
             <div class="box">
-              <h4>HTML y CSS Moderno</h4>
-              <span>Responsive Web Design</span>
+              <h4>Sistema CRUD de Películas</h4>
+
+              <span> Node.js, Express.js, MySQL y EJS </span>
+
+              <p>
+                Aplicación web para registrar, editar y eliminar películas
+                mediante operaciones CRUD.
+              </p>
             </div>
 
             <div class="box">
-              <h4>JavaScript</h4>
-              <span>Arrays, Promesas y Async/Await</span>
-            </div>
+              <h4>Generador de QR</h4>
 
-            <div class="box">
-              <h4>MySQL y Backend</h4>
-              <span>Consultas SQL y Express</span>
+              <span> HTML, CSS y JavaScript </span>
+
+              <p>
+                Generación dinámica de códigos QR utilizando manipulación del
+                DOM.
+              </p>
             </div>
           </section>
         </div>
